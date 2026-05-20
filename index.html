@@ -1,0 +1,1094 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>
+Retos Matemáticos PRO+ | Creador Nicolas
+</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+font-family:Arial,sans-serif;
+background:linear-gradient(135deg,#07111a,#0f2027,#203a43);
+color:white;
+overflow-x:hidden;
+}
+
+/* LOGIN */
+
+#loginUsuarios{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.97);
+display:flex;
+justify-content:center;
+align-items:center;
+z-index:999999;
+}
+
+.login-box{
+background:#10232e;
+padding:40px;
+border-radius:25px;
+width:90%;
+max-width:450px;
+text-align:center;
+
+box-shadow:
+0 0 20px #00e5ff,
+0 0 40px #00e5ff;
+}
+
+.login-box h2{
+margin-bottom:20px;
+color:#00e5ff;
+font-size:35px;
+}
+
+.login-box input{
+width:100%;
+padding:15px;
+margin-bottom:15px;
+border:none;
+border-radius:15px;
+font-size:20px;
+}
+
+/* HEADER */
+
+header{
+padding:70px 20px 30px;
+text-align:center;
+}
+
+header h1{
+font-size:42px;
+color:#00e5ff;
+
+text-shadow:
+0 0 5px #00e5ff,
+0 0 15px #00e5ff,
+0 0 30px #00e5ff;
+}
+
+header p{
+margin-top:10px;
+font-size:22px;
+}
+
+/* TARJETAS */
+
+.contenedor{
+width:90%;
+margin:auto;
+
+display:grid;
+
+grid-template-columns:
+repeat(auto-fit,minmax(250px,1fr));
+
+gap:25px;
+
+padding-bottom:70px;
+}
+
+.tarjeta{
+background:rgba(255,255,255,0.08);
+padding:25px;
+border-radius:25px;
+transition:0.4s;
+
+box-shadow:
+0 0 10px rgba(0,229,255,0.2);
+
+text-align:center;
+}
+
+.tarjeta:hover{
+transform:translateY(-8px);
+
+box-shadow:
+0 0 20px #00e5ff,
+0 0 40px #00e5ff;
+}
+
+.tarjeta h2{
+font-size:30px;
+margin-bottom:15px;
+color:#00e5ff;
+}
+
+button{
+padding:14px 28px;
+border:none;
+border-radius:15px;
+font-size:20px;
+font-weight:bold;
+cursor:pointer;
+background:#00e5ff;
+color:black;
+
+box-shadow:
+0 0 10px #00e5ff,
+0 0 20px #00e5ff;
+
+margin:5px;
+}
+
+button:hover{
+transform:scale(1.05);
+}
+
+/* PANEL JUEGO */
+
+#juego{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.96);
+
+display:none;
+
+justify-content:center;
+align-items:center;
+flex-direction:column;
+
+padding:20px;
+
+z-index:9999;
+
+text-align:center;
+}
+
+#pregunta{
+margin-bottom:20px;
+font-size:35px;
+}
+
+#respuesta{
+padding:15px;
+font-size:25px;
+border:none;
+border-radius:15px;
+text-align:center;
+width:300px;
+}
+
+.casilla{
+background:#00e5ff;
+height:90px;
+
+display:flex;
+justify-content:center;
+align-items:center;
+
+font-size:35px;
+
+color:black;
+font-weight:bold;
+
+border-radius:10px;
+}
+
+input[type=number]{
+height:90px;
+font-size:35px;
+text-align:center;
+
+border:none;
+border-radius:10px;
+}
+
+/* FOOTER */
+
+footer{
+text-align:center;
+padding:30px;
+font-size:45px;
+color:red;
+font-weight:bold;
+
+text-shadow:
+0 0 10px red,
+0 0 20px red;
+}
+
+/* REGLAS */
+
+#botonReglas{
+position:fixed;
+bottom:25px;
+right:25px;
+
+width:90px;
+height:90px;
+
+border-radius:50%;
+
+background:#00e5ff;
+
+display:flex;
+justify-content:center;
+align-items:center;
+
+font-weight:bold;
+font-size:18px;
+
+color:black;
+
+cursor:pointer;
+
+z-index:99999;
+
+box-shadow:
+0 0 15px #00e5ff,
+0 0 35px #00e5ff;
+}
+
+#panelReglas{
+position:fixed;
+top:0;
+left:0;
+
+width:100%;
+height:100%;
+
+background:rgba(0,0,0,0.93);
+
+display:none;
+
+justify-content:center;
+align-items:center;
+
+z-index:999999;
+padding:20px;
+}
+
+#contenidoReglas{
+background:#10232e;
+padding:35px;
+border-radius:25px;
+max-width:650px;
+width:100%;
+
+box-shadow:
+0 0 20px #00e5ff,
+0 0 40px #00e5ff;
+}
+
+#contenidoReglas h2{
+text-align:center;
+margin-bottom:25px;
+color:#00e5ff;
+font-size:35px;
+}
+
+#contenidoReglas li{
+margin-bottom:15px;
+font-size:22px;
+}
+
+/* ADMIN */
+
+#adminPanel{
+display:none;
+
+position:fixed;
+
+top:20px;
+right:20px;
+
+width:360px;
+
+max-height:80vh;
+
+overflow:auto;
+
+background:#111;
+
+padding:25px;
+
+border-radius:25px;
+
+border:2px solid #00e5ff;
+
+z-index:999999;
+
+box-shadow:
+0 0 20px #00e5ff,
+0 0 40px #00e5ff;
+}
+
+.usuario-item{
+background:#1b1b1b;
+padding:15px;
+border-radius:15px;
+margin-bottom:10px;
+border:1px solid #00e5ff;
+font-size:18px;
+line-height:1.6;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- LOGIN -->
+
+<div id="loginUsuarios">
+
+<div class="login-box">
+
+<h2>👤 Iniciar Sesión</h2>
+
+<input
+id="userLogin"
+type="text"
+placeholder="Usuario">
+
+<input
+id="passLogin"
+type="password"
+placeholder="Contraseña">
+
+<button onclick="iniciarSesion()">
+Entrar
+</button>
+
+<br><br>
+
+<h2>📝 Crear Cuenta</h2>
+
+<input
+id="newUser"
+type="text"
+placeholder="Nuevo usuario">
+
+<input
+id="newPass"
+type="password"
+placeholder="Nueva contraseña">
+
+<button onclick="crearCuenta()">
+Crear cuenta
+</button>
+
+</div>
+
+</div>
+
+<header>
+
+<h1>
+INSTITUCIÓN EDUCATIVA <br>
+PRESBÍTERO ANTONIO BERNAL
+</h1>
+
+<p>
+Aprende • Practica • Domina
+</p>
+
+</header>
+
+<div class="contenedor">
+
+<div class="tarjeta">
+<h2>➖ Enteros</h2>
+<button onclick="abrirModo('enteros')">Entrar</button>
+</div>
+
+<div class="tarjeta">
+<h2>📏 Pitágoras</h2>
+<button onclick="abrirModo('pitagoras')">Entrar</button>
+</div>
+
+<div class="tarjeta">
+<h2>🍕 Fracciones</h2>
+<button onclick="abrirModo('fracciones')">Entrar</button>
+</div>
+
+<div class="tarjeta">
+<h2>📊 Porcentajes</h2>
+<button onclick="abrirModo('porcentajes')">Entrar</button>
+</div>
+
+<div class="tarjeta">
+<h2>💸 Descuentos</h2>
+<button onclick="abrirModo('descuentos')">Entrar</button>
+</div>
+
+<div class="tarjeta">
+<h2>🔢 Cuadro mágico</h2>
+<button onclick="abrirModo('cuadrados')">Entrar</button>
+</div>
+
+<div class="tarjeta">
+<h2>🧩 Sudoku</h2>
+<button onclick="abrirModo('sudoku')">Entrar</button>
+</div>
+
+</div>
+
+<footer>
+🔥 Creado por Nicolas Hernandez Gomez 🔥
+</footer>
+
+<!-- PANEL JUEGO -->
+
+<div id="juego">
+
+<div id="pregunta"></div>
+
+<div id="respuestaContainer">
+
+<input
+id="respuesta"
+type="text"
+placeholder="Respuesta">
+
+</div>
+
+<br><br>
+
+<button onclick="verificarRespuesta()">
+Responder
+</button>
+
+<button onclick="siguiente()">
+Siguiente
+</button>
+
+<button onclick="cerrarJuego()">
+Cerrar
+</button>
+
+</div>
+
+<!-- REGLAS -->
+
+<div id="botonReglas" onclick="abrirReglas()">
+Reglas
+</div>
+
+<div id="panelReglas">
+
+<div id="contenidoReglas">
+
+<h2>📜 REGLAS</h2>
+
+<ul>
+
+<li>❌ No usar calculadora</li>
+<li>❌ No usar ChatGPT</li>
+<li>✅ Máximo 2 personas por equipo</li>
+<li>❌ No copiar respuestas</li>
+<li>✅ Respetar a los participantes</li>
+<li>✅ El juez tiene la última decisión</li>
+
+</ul>
+
+<button onclick="cerrarReglas()">
+Cerrar
+</button>
+
+</div>
+
+</div>
+
+<!-- ADMIN -->
+
+<div id="adminPanel">
+
+<h2 style="color:#00e5ff;">
+👑 ADMIN PANEL
+</h2>
+
+<button onclick="verUsuarios()">
+👥 Ver usuarios
+</button>
+
+<button onclick="modificarPuntos()">
+✏ Modificar puntos
+</button>
+
+<button onclick="eliminarUsuario()">
+🗑 Eliminar usuario
+</button>
+
+<button onclick="resetearPuntos()">
+💣 Resetear ranking
+</button>
+
+<button onclick="cerrarAdmin()">
+❌ Cerrar admin
+</button>
+
+<br><br>
+
+<div id="listaUsuarios"></div>
+
+</div>
+
+<script>
+
+let modo = "";
+let respuestaCorrecta = 0;
+let puntos = 0;
+let usuarioActual = "";
+
+const adminUser = "admin";
+const adminPassword = "nicoploit";
+
+/* ACTIVAR ADMIN */
+
+document.addEventListener("keydown",function(e){
+
+if(e.key=="a"){
+
+let usuario = prompt("Usuario");
+let clave = prompt("Contraseña");
+
+if(
+usuario == adminUser &&
+clave == adminPassword
+){
+
+document.getElementById("adminPanel")
+.style.display = "block";
+
+verUsuarios();
+
+alert("✅ Admin activado");
+
+}else{
+
+alert("❌ Datos incorrectos");
+
+}
+
+}
+
+});
+
+/* LOGIN */
+
+function crearCuenta(){
+
+let usuario =
+document.getElementById("newUser")
+.value.trim();
+
+let clave =
+document.getElementById("newPass")
+.value.trim();
+
+if(usuario=="" || clave==""){
+
+alert("Completa los datos");
+return;
+
+}
+
+localStorage.setItem(
+"usuario_"+usuario,
+clave
+);
+
+localStorage.setItem(
+"puntos_"+usuario,
+0
+);
+
+alert("✅ Cuenta creada");
+
+}
+
+function iniciarSesion(){
+
+let usuario =
+document.getElementById("userLogin")
+.value.trim();
+
+let clave =
+document.getElementById("passLogin")
+.value.trim();
+
+let guardada =
+localStorage.getItem(
+"usuario_"+usuario
+);
+
+if(guardada == clave){
+
+usuarioActual = usuario;
+
+puntos =
+parseInt(
+localStorage.getItem(
+"puntos_"+usuario
+)
+) || 0;
+
+document.getElementById("loginUsuarios")
+.style.display = "none";
+
+alert("Bienvenido "+usuario);
+
+}else{
+
+alert("❌ Datos incorrectos");
+
+}
+
+}
+
+/* MODOS */
+
+function abrirModo(nombre){
+
+modo = nombre;
+
+document.getElementById("juego")
+.style.display = "flex";
+
+generarPregunta();
+
+}
+
+function generarPregunta(){
+
+let contenedor =
+document.getElementById("pregunta");
+
+let respuestaBox =
+document.getElementById("respuestaContainer");
+
+respuestaBox.style.display = "block";
+
+/* ENTEROS */
+
+if(modo=="enteros"){
+
+let a =
+Math.floor(Math.random()*50)-25;
+
+let b =
+Math.floor(Math.random()*50)-25;
+
+respuestaCorrecta = a+b;
+
+contenedor.innerHTML =
+`<h1>${a} + (${b})</h1>`;
+
+}
+
+/* PITAGORAS */
+
+if(modo=="pitagoras"){
+
+const pares = [
+[3,4,5],
+[5,12,13],
+[8,15,17]
+];
+
+let r =
+pares[Math.floor(Math.random()*pares.length)];
+
+respuestaCorrecta = r[2];
+
+contenedor.innerHTML =
+`<h1>△ ${r[0]} y ${r[1]} = ?</h1>`;
+
+}
+
+/* FRACCIONES */
+
+if(modo=="fracciones"){
+
+let d = 5;
+
+let n1 =
+Math.floor(Math.random()*4)+1;
+
+let n2 =
+Math.floor(Math.random()*4)+1;
+
+respuestaCorrecta =
+(n1+n2)+"/"+d;
+
+contenedor.innerHTML =
+`<h1>${n1}/${d} + ${n2}/${d}</h1>`;
+
+}
+
+/* PORCENTAJES */
+
+if(modo=="porcentajes"){
+
+let porcentaje = 20;
+
+let numero =
+Math.floor(Math.random()*20+1)*10;
+
+respuestaCorrecta =
+(numero*porcentaje)/100;
+
+contenedor.innerHTML =
+`<h1>${porcentaje}% de ${numero}</h1>`;
+
+}
+
+/* DESCUENTOS */
+
+if(modo=="descuentos"){
+
+let descuento = 25;
+
+let precio =
+Math.floor(Math.random()*20+1)*100;
+
+respuestaCorrecta =
+precio-(precio*descuento/100);
+
+contenedor.innerHTML =
+`<h1>$${precio} - ${descuento}%</h1>`;
+
+}
+
+/* CUADRADO */
+
+if(modo=="cuadrados"){
+
+respuestaBox.style.display = "none";
+
+respuestaCorrecta =
+"8,1,6,3,5,7,4,9,2";
+
+contenedor.innerHTML = `
+
+<div style="
+display:grid;
+grid-template-columns:
+repeat(3,90px);
+gap:10px;
+justify-content:center;
+">
+
+<input id="c1" type="number">
+<input id="c2" type="number">
+<input id="c3" type="number">
+
+<input id="c4" type="number">
+<input id="c5" type="number">
+<input id="c6" type="number">
+
+<input id="c7" type="number">
+<input id="c8" type="number">
+<input id="c9" type="number">
+
+</div>
+
+`;
+
+}
+
+/* SUDOKU */
+
+if(modo=="sudoku"){
+
+respuestaBox.style.display = "none";
+
+respuestaCorrecta = 5;
+
+contenedor.innerHTML = `
+
+<div style="
+display:grid;
+grid-template-columns:
+repeat(3,90px);
+gap:5px;
+justify-content:center;
+">
+
+<div class="casilla">1</div>
+<div class="casilla">2</div>
+<div class="casilla">3</div>
+
+<div class="casilla">4</div>
+
+<input
+id="sudokuInput"
+type="number">
+
+<div class="casilla">6</div>
+
+<div class="casilla">7</div>
+<div class="casilla">8</div>
+<div class="casilla">9</div>
+
+</div>
+
+`;
+
+}
+
+}
+
+/* VERIFICAR */
+
+function verificarRespuesta(){
+
+if(modo=="cuadrados"){
+
+let r = [
+
+document.getElementById("c1").value,
+document.getElementById("c2").value,
+document.getElementById("c3").value,
+document.getElementById("c4").value,
+document.getElementById("c5").value,
+document.getElementById("c6").value,
+document.getElementById("c7").value,
+document.getElementById("c8").value,
+document.getElementById("c9").value
+
+].join(",");
+
+if(r == respuestaCorrecta){
+
+correcto();
+
+}else{
+
+incorrecto();
+
+}
+
+return;
+
+}
+
+if(modo=="sudoku"){
+
+let valor =
+document.getElementById("sudokuInput").value;
+
+if(valor == respuestaCorrecta){
+
+correcto();
+
+}else{
+
+incorrecto();
+
+}
+
+return;
+
+}
+
+let respuesta =
+document.getElementById("respuesta")
+.value;
+
+if(respuesta == respuestaCorrecta){
+
+correcto();
+
+}else{
+
+incorrecto();
+
+}
+
+}
+
+function correcto(){
+
+puntos++;
+
+localStorage.setItem(
+"puntos_"+usuarioActual,
+puntos
+);
+
+alert("🎉 Correcto");
+
+generarPregunta();
+
+}
+
+function incorrecto(){
+
+alert("❌ Incorrecto");
+
+generarPregunta();
+
+}
+
+function siguiente(){
+
+generarPregunta();
+
+}
+
+function cerrarJuego(){
+
+document.getElementById("juego")
+.style.display = "none";
+
+}
+
+/* REGLAS */
+
+function abrirReglas(){
+
+document.getElementById("panelReglas")
+.style.display = "flex";
+
+}
+
+function cerrarReglas(){
+
+document.getElementById("panelReglas")
+.style.display = "none";
+
+}
+
+/* ADMIN */
+
+function verUsuarios(){
+
+let lista = "";
+
+for(let i=0;i<localStorage.length;i++){
+
+let clave =
+localStorage.key(i);
+
+if(clave.startsWith("usuario_")){
+
+let nombre =
+clave.replace("usuario_","");
+
+let puntos =
+localStorage.getItem(
+"puntos_"+nombre
+) || 0;
+
+lista += `
+
+<div class="usuario-item">
+
+👤 <b>${nombre}</b>
+
+<br>
+
+🏆 Puntos:
+<b>${puntos}</b>
+
+</div>
+
+`;
+
+}
+
+}
+
+document.getElementById("listaUsuarios")
+.innerHTML = lista;
+
+}
+
+function modificarPuntos(){
+
+let usuario =
+prompt("Usuario");
+
+if(!usuario) return;
+
+let nuevos =
+prompt("Nuevos puntos");
+
+if(nuevos===null) return;
+
+localStorage.setItem(
+"puntos_"+usuario,
+nuevos
+);
+
+alert("✅ Puntos modificados");
+
+verUsuarios();
+
+}
+
+function eliminarUsuario(){
+
+let usuario =
+prompt("Usuario a eliminar");
+
+if(!usuario) return;
+
+localStorage.removeItem(
+"usuario_"+usuario
+);
+
+localStorage.removeItem(
+"puntos_"+usuario
+);
+
+alert("🗑 Usuario eliminado");
+
+verUsuarios();
+
+}
+
+function resetearPuntos(){
+
+let confirmar =
+confirm(
+"¿Seguro que quieres borrar TODO?"
+);
+
+if(confirmar){
+
+localStorage.clear();
+
+alert("💣 Ranking reiniciado");
+
+document.getElementById(
+"listaUsuarios"
+).innerHTML = "";
+
+}
+
+}
+
+function cerrarAdmin(){
+
+document.getElementById("adminPanel")
+.style.display = "none";
+
+}
+
+</script>
+
+</body>
+</html>
